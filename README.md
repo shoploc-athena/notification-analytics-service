@@ -17,6 +17,19 @@ Skeleton only: the Spring Boot project builds and exposes the Actuator health en
 - JDK 21
 - Git
 
+## Line endings (Windows)
+
+The `.gitattributes` file fixes the line endings: `mvnw` always uses LF and `*.cmd` files always use CRLF. Without it, Git on Windows (`core.autocrlf=true`) reports `mvnw.cmd` as modified right after the clone, although its content is the same.
+
+If `git status` shows `mvnw.cmd` as modified after you pull a branch that contains `.gitattributes`, run:
+
+```bash
+git add --renormalize .
+git status
+```
+
+Then check that only the files you changed appear. Do not commit `mvnw.cmd` unless you really changed it.
+
 ## Build and test
 
 ```bash
